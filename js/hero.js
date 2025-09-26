@@ -31,7 +31,7 @@ export function initHero(container){
       if(particles.length>want) particles.length=want;
       while(particles.length<want) particles.push({x:p.random(w),y:p.random(h),vx:0,vy:0,ti:particles.length});
       for(let i=0;i<particles.length;i++){ particles[i].ti=Math.floor(i/particles.length*targets.length); }
-      try{ window.__heroTargetsCount = targets.length; }catch: pass
+      try{ window.__heroTargetsCount = targets.length; }catch(e){}
     }
     function spawnMeteor(){
       const {w,h}=getContainerSize(p._container);
