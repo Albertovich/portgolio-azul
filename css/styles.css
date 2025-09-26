@@ -1,0 +1,44 @@
+:root{
+  --azul-1:#081a2d; --azul-2:#0f355d; --azul-3:#1a62a3; --azul-4:#4aa3ff;
+  --fondo-oscuro: radial-gradient(1200px 800px at 10% 10%, rgba(42,90,150,.25), transparent 60%), #0a1022;
+  --fondo-claro:#f4f7fb; --texto:#e9f1ff; --texto-claro:#0a0f1a; --borde:rgba(255,255,255,.15); --borde-claro:rgba(0,0,0,.08);
+  --radio:18px; --sombra:0 14px 42px rgba(0,0,0,.25); --dur:260ms;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial;line-height:1.6;color:var(--texto);background:var(--fondo-oscuro);min-height:100dvh}
+body.claro{color:var(--texto-claro);background:var(--fondo-claro)}
+.sr{position:absolute;left:-9999px}
+a{color:var(--azul-4);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--azul-4);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.2) blur(10px);background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0));border-bottom:1px solid var(--borde)}
+body.claro header{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.25));border-bottom:1px solid var(--borde-claro)}
+.wrap{max-width:1200px;margin:0 auto;padding:.9rem 1rem}
+.topbar{display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:center}
+.marca{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.4px}
+.marca svg{width:28px;height:28px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.acciones{display:flex;gap:.5rem;align-items:center}
+.btn{border:1px solid var(--borde);color:inherit;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));padding:.55rem .9rem;border-radius:12px;cursor:pointer;transition:transform var(--dur),box-shadow var(--dur),background var(--dur)}
+.btn:hover{transform:translateY(-1px)}
+body.claro .btn{border-color:var(--borde-claro);background:#fff}
+.btn-primario{border:none;background:linear-gradient(135deg,var(--azul-3),var(--azul-4));color:#fff}
+.hero{padding:3rem 1rem 2rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:center}
+.titulo{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 .4rem 0;letter-spacing:.2px}
+.sub{opacity:.9;max-width:60ch}
+.figura{position:relative;height:clamp(420px,60vh,680px);border-radius:var(--radio);overflow:hidden;border:1px solid var(--borde);box-shadow:var(--sombra);background:#000}
+body.claro .figura{border-color:var(--borde-claro)}
+section{padding:1rem 1rem 3rem}
+h2{margin:0 0 .75rem 0}
+.rueda{position:relative;width:min(100%,820px);aspect-ratio:1/1;margin:1rem auto 0;display:grid;place-items:center}
+.nodo{position:absolute;width:28%;aspect-ratio:1/1;border-radius:9999px;overflow:hidden;cursor:pointer;border:1px solid var(--borde);box-shadow:var(--sombra);background:#06122a;transition:transform var(--dur),filter var(--dur);display:block;--ang:0deg;--radioRueda:36%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--ang)) translate(var(--radioRueda)) rotate(calc(-1*var(--ang)))}
+body.claro .nodo{background:#fff;border-color:var(--borde-claro)}
+.nodo:hover{transform:translate(-50%,-50%) rotate(var(--ang)) translate(var(--radioRueda)) rotate(calc(-1*var(--ang))) scale(1.04);filter:saturate(1.08)}
+.centro{position:absolute;width:34%;aspect-ratio:1/1;border-radius:9999px;overflow:hidden;border:1px dashed var(--borde);display:grid;place-items:center;text-align:center;padding:1rem;color:inherit;opacity:.9}
+.centro b{display:block;margin-bottom:.3rem}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,10,30,.7);backdrop-filter:blur(6px)}
+.modal.activa{display:grid}
+.ventana{width:min(92vw,1100px);height:min(78vh,680px);border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--borde);background:#030814;box-shadow:var(--sombra)}
+.ventana .contenedorModal{width:100%;height:100%;display:block}
+.cerrar{position:absolute;top:.6rem;right:.6rem;border:none;border-radius:999px;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.rueda{width:min(100%,92vw)}.nodo{width:34%;--radioRueda:34%}.centro{width:44%}}

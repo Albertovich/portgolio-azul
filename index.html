@@ -1,80 +1,75 @@
 <!doctype html>
+<html lang="es">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Azul — Portafolio artístico (p5.js)</title>
-<meta name="description" content="Portafolio artístico moderno en tonos azules. Seis demos raras con p5.js dispuestas en un círculo. Modal ampliado por demo." />
-<meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="css/styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Azul — Portafolio artístico (p5.js)</title>
+  <meta name="description" content="Portafolio artístico moderno en tonos azules. Seis demos raras con p5.js dispuestas en un círculo. Modal ampliado por demo." />
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-<a href="#main" class="sr">Saltar al contenido</a>
+  <a href="#main" class="sr">Saltar al contenido</a>
 
+  <header>
+    <div class="wrap topbar">
+      <div class="marca" aria-label="Azul - Portafolio">
+        <svg viewBox="0 0 64 64" aria-hidden="true" role="img">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#1a62a3"/></linearGradient>
+          </defs>
+          <circle cx="10" cy="40" r="5" fill="url(#g)"/>
+          <circle cx="30" cy="18" r="3" fill="url(#g)"/>
+          <circle cx="52" cy="28" r="6" fill="url(#g)"/>
+          <path d="M10 40 L30 18 L52 28 Z" stroke="url(#g)" stroke-width="2" fill="none"/>
+        </svg>
+        <span>Azul</span>
+      </div>
+      <div class="acciones">
+        <button class="btn" id="toggleTema" aria-label="Cambiar tema">🌓 Tema</button>
+        <a class="btn btn-primario" href="#portafolio">Ver portafolio</a>
+      </div>
+    </div>
+  </header>
 
-<header>
-<div class="wrap topbar">
-<div class="marca" aria-label="Azul - Portafolio">
-<svg viewBox="0 0 64 64" aria-hidden="true" role="img">
-<defs>
-<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#1a62a3"/></linearGradient>
-</defs>
-<circle cx="10" cy="40" r="5" fill="url(#g)"/>
-<circle cx="30" cy="18" r="3" fill="url(#g)"/>
-<circle cx="52" cy="28" r="6" fill="url(#g)"/>
-<path d="M10 40 L30 18 L52 28 Z" stroke="url(#g)" stroke-width="2" fill="none"/>
-</svg>
-<span>Azul</span>
-</div>
-<div class="acciones">
-<button class="btn" id="toggleTema" aria-label="Cambiar tema">Tema</button>
-<a class="btn btn-primario" href="#portafolio">Ver portafolio</a>
-</div>
-</div>
-</header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1 class="titulo">Seis demos raras con <span style="color:#4aa3ff">p5.js</span> en disposición circular.</h1>
+          <p class="sub">Cada nodo es un sketch distinto: ruido de Perlin, <b>campo de estrellas</b>, <b>pelotas rebotando</b>, <b>caleidoscopio</b>, <b>ondas-ripple</b> y <b>Lissajous</b>. El héroe superior muestra una <b>constelación con “ALBERTO”</b> y meteoritos que siguen al ratón.</p>
+        </div>
+        <div class="figura" aria-label="Constelación"></div>
+      </div>
+    </section>
 
+    <section id="portafolio">
+      <div class="wrap">
+        <h2>Piezas destacadas</h2>
+        <div class="rueda" id="rueda">
+          <div class="centro"><div><b>Portafolio Azul</b><small>Haz clic en cualquiera de los 6 nodos</small></div></div>
+        </div>
+      </div>
+    </section>
 
-<main id="main">
-<section class="hero">
-<div class="wrap">
-<div>
-<h1 class="titulo">Seis demos raras con <span style="color:#4aa3ff">p5.js</span> en disposición circular.</h1>
-<p class="sub">Cada nodo es un sketch distinto: ruido de Perlin, <b>campo de estrellas</b>, <b>pelotas rebotando</b>, <b>caleidoscopio</b>, <b>ondas-ripple</b> y <b>Lissajous</b>. El héroe superior muestra una <b>constelación con “ALBERTO”</b> y meteoritos que siguen al ratón.</p>
-</div>
-<div class="figura" aria-label="Constelación"></div>
-</div>
-</section>
+    <section id="contacto">
+      <div class="wrap">
+        <h2>Contacto</h2>
+        <p>¿Quieres incorporar una pieza a tu proyecto o evento? <a href="mailto:tucorreo@dominio.com">Escríbeme</a>.</p>
+      </div>
+    </section>
+  </main>
 
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de obra">
+    <div class="ventana">
+      <button class="cerrar" id="cerrar">✕</button>
+      <div id="contenedorModal" class="contenedorModal"></div>
+    </div>
+  </div>
 
-<section id="portafolio">
-<div class="wrap">
-<h2>Piezas destacadas</h2>
-<div class="rueda" id="rueda">
-<div class="centro"><div><b>Portafolio Azul</b><small>Haz clic en cualquiera de los 6 nodos</small></div></div>
-</div>
-</div>
-</section>
-
-
-<section id="contacto">
-<div class="wrap">
-<h2>Contacto</h2>
-<p>¿Quieres incorporar una pieza a tu proyecto o evento? <a href="mailto:tucorreo@dominio.com">Escríbeme</a>.</p>
-</div>
-</section>
-</main>
-
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Vista ampliada de obra">
-<div class="ventana">
-<button class="cerrar" id="cerrar">✕</button>
-<div id="contenedorModal" class="contenedorModal"></div>
-</div>
-</div>
-
-
-<!-- App -->
-<script type="module" src="js/app.js"></script>
-<!-- Tests (opcionales, se ejecutan en consola) -->
-<script type="module" src="tests/test-smoke.js"></script>
+  <!-- App -->
+  <script type="module" src="js/app.js"></script>
+  <!-- Tests (opcionales, se ejecutan en consola) -->
+  <script type="module" src="tests/test-smoke.js"></script>
 </body>
 </html>
